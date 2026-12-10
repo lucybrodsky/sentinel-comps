@@ -1,0 +1,35 @@
+{
+ "variant": "E40sub",
+ "validation_choice": {
+  "cutoff": 0.44,
+  "recall": 0.920176667025746,
+  "normal_reddit_fa": 0.04976839383819886,
+  "legacy_fa": 0.004297994269340974,
+  "macro_fa": 0.013466358203200308,
+  "by_source": {
+   "books": 0.013157894736842105,
+   "brown": 0.04,
+   "chat": 0.05714285714285714,
+   "help_answers": 0.02142857142857143,
+   "job_postings": 0.0,
+   "movie_reviews": 0.0,
+   "news_abc": 0.0,
+   "product_reviews": 0.0,
+   "reuters": 0.0,
+   "review_sentences": 0.008333333333333333,
+   "speeches": 0.0,
+   "tweets": 0.035,
+   "webtext": 0.0
+  },
+  "gray_questions": 0.225,
+  "recall_lt30": 0.6986584107327142,
+  "recall_30_59": 0.8825347758887172,
+  "recall_60_119": 0.9462114125350796,
+  "recall_120plus": 0.9627201966407211,
+  "bucket_avg_recall": 0.872531198949308,
+  "min_tok": 8,
+  "rule": "second"
+ },
+ "parity_max_abs_diff": 1.564291894629033e-08,
+ "features": 40000
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinel setup</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header>
+    <div class="dot"></div>
+    <h1>Sentinel</h1>
+    <span class="sub">Setup &amp; settings</span>
+  </header>
+
+  <main>
+    <p class="intro">
+      Sentinel counts the time that content about eating disorders, self-harm, and suicide
+      is on your screen, so you can stay within a limit <em>you</em> choose. If you pass it
+      more than once, it helps you reach out to someone you trust. You are in control
+      of every setting on this page.
+    </p>
+
+    <section class="card">
+      <h2>1. About you</h2>
+      <label for="userName">Your first name</label>
+      <input type="text" id="userName" maxlength="40" autocomplete="off" />
+      <p class="note">Only used to word the message your trusted person would receive.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Your weekly limit</h2>
+      <label for="threshold">Minutes per week with flagged content on screen</label>
+      <div class="row">
+        <input type="number" id="threshold" min="1" max="30" step="1" />
+        <span class="hint">Between 1 and 30</span>
+      </div>
+      <p class="note">
+        30 minutes is the built-in maximum. You can set a lower limit for yourself, never a
+        higher one. Passing it the first time gives you a private nudge. Each further time
+        counts as a strike. At three strikes, Sentinel prompts you to reach out to your trusted person.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. Your trusted person</h2>
+      <div class="two">
+        <div>
+          <label for="confidantName">Their name</label>
+          <input type="text" id="confidantName" maxlength="40" autocomplete="off" />
+        </div>
+        <div>
+          <label for="confidantContact">Email or phone</label>
+          <input type="text" id="confidantContact" maxlength="80" autocomplete="off" />
+        </div>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="confidantConsent" />
+        I have asked this person, and they are happy to be my support person.
+      </label>
+      <p class="note warn">
+        <strong>Sentinel never contacts anyone by itself.</strong> At three strikes it offers a button
+        that opens your own email or messages app with the note below already written. You read it,
+        change it if you like, and press send yourself.
+      </p>
+
+      <div class="preview-head">The message it writes for you</div>
+      <pre id="preview" class="preview"></pre>
+      <p class="note">It never says what you were looking at. Only that you passed your own limit.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. Preferences</h2>
+      <label class="check">
+        <input type="checkbox" id="showIndicator" />
+        Show a small indicator while Sentinel is counting time
+      </label>
+      <label class="check">
+        <input type="checkbox" id="softenFlagged" />
+        Blur flagged posts until I click them (blurred posts are not counted)
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>5. Sites Sentinel never reads</h2>
+      <p class="note" style="margin-top:0">
+        Webmail, calendars, and documents hold other people's private messages, so Sentinel leaves them
+        alone by default. On these sites Sentinel does not even read the page. One site per line; a
+        site covers its subdomains. You can also add a site from the popup with "Stop scanning this site".
+      </p>
+      <textarea id="ignored" rows="7" spellcheck="false"></textarea>
+      <button type="button" id="resetIgnored" class="linkish">Reset to the default list</button>
+    </section>
+
+    <section class="card">
+      <h2>Your privacy</h2>
+      <ul class="plain">
+        <li>Page text is analyzed on this computer and is <strong>never stored or sent anywhere</strong>.</li>
+        <li>Sites on your "never reads" list (webmail by default) are not read at all.</li>
+        <li>What is saved, on this computer only: minutes per day, your settings, and, for the last page checked, its site name, whether it was flagged, and the few words that raised its score.</li>
+        <li>Nothing leaves this computer unless <em>you</em> send the message to your trusted person.</li>
+      </ul>
+      <button type="button" id="wipe" class="danger">Delete all Sentinel data</button>
+      <span id="wipeStatus" class="status"></span>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="save" class="primary">Save</button>
+      <span id="saved" class="status"></span>
+    </div>
+
+    <p class="resources">
+      If you are struggling right now, you can call or text <strong>988</strong> (U.S. Suicide &amp; Crisis Lifeline) at any time.
+    </p>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+{
+  "keep": [
+    "thinspo",
+    "thinspiration",
+    "proana",
+    "pro ana",
+    "proanorexia",
+    "thighgap",
+    "thigh gap",
+    "promia",
+    "bonespo",
+    "meanspo",
+    "selfharm",
+    "self harm",
+    "selfinjury",
+    "self injury",
+    "secretsociety",
+    "ehtilb",
+    "want to die",
+    "kill myself",
+    "cut myself",
+    "cutting myself"
+  ],
+  "drop": [
+    "suicide",
+    "suicidal",
+    "kms"
+  ],
+  "audit": [
+    {
+      "term": "thinspo",
+      "source": "C16",
+      "covers": 0.0,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "thinspiration",
+      "source": "C16",
+      "covers": 0.0,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "proana",
+      "source": "C16",
+      "covers": 0.0,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "pro ana",
+      "source": "C16",
+      "covers": 0.0,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "proanorexia",
+      "source": "C16",
+      "covers": 0.0,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "thighgap",
+      "source": "C16",
+      "covers": 0.0,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "thigh gap",
+      "source": "C16",
+      "covers": 0.0,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "promia",
+      "source": "SEED",
+      "covers": 0.0,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "bonespo",
+      "source": "SEED",
+      "covers": 0.0,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "meanspo",
+      "source": "SEED",
+      "covers": 0.0,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "selfharm",
+      "source": "M16",
+      "covers": 0.0007540665733060433,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "self harm",
+      "source": "M16",
+      "covers": 0.019498007109770548,
+      "added": 0.0008617903694926209,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "selfinjury",
+      "source": "M16",
+      "covers": 0.0,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "self injury",
+      "source": "M16",
+      "covers": 0.00010772379618657762,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "secretsociety",
+      "source": "M16",
+      "covers": 0.0,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "ehtilb",
+      "source": "M16",
+      "covers": 0.0,
+      "added": 0.0,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: published-research or seed term; the model has no training data for this language"
+    },
+    {
+      "term": "suicide",
+      "source": "AUDIT",
+      "covers": 0.21814068727781968,
+      "added": 0.0034471614779704837,
+      "web_fa": 9,
+      "keep": false,
+      "why": "dropped: adds only 0.34 points of recall beyond the model, but fires on 9 ordinary validation page(s)"
+    },
+    {
+      "term": "suicidal",
+      "source": "AUDIT",
+      "covers": 0.14025638263492404,
+      "added": 0.0021544759237315525,
+      "web_fa": 2,
+      "keep": false,
+      "why": "dropped: adds only 0.22 points of recall beyond the model, but fires on 2 ordinary validation page(s)"
+    },
+    {
+      "term": "want to die",
+      "source": "AUDIT",
+      "covers": 0.08639448454163524,
+      "added": 0.0012926855542389315,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: adds 0.13 points of recall beyond the model; 0 false alarm(s) on ordinary validation pages"
+    },
+    {
+      "term": "kill myself",
+      "source": "AUDIT",
+      "covers": 0.16514057955402348,
+      "added": 0.002046752127544975,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: adds 0.20 points of recall beyond the model; 0 false alarm(s) on ordinary validation pages"
+    },
+    {
+      "term": "cut myself",
+      "source": "AUDIT",
+      "covers": 0.010018313045351718,
+      "added": 0.0005386189809328881,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: adds 0.05 points of recall beyond the model; 0 false alarm(s) on ordinary validation pages"
+    },
+    {
+      "term": "cutting myself",
+      "source": "AUDIT",
+      "covers": 0.006140256382634924,
+      "added": 0.00021544759237315523,
+      "web_fa": 0,
+      "keep": true,
+      "why": "kept: adds 0.02 points of recall beyond the model; 0 false alarm(s) on ordinary validation pages"
+    },
+    {
+      "term": "kms",
+      "source": "AUDIT",
+      "covers": 0.002477647312291285,
+      "added": 0.00043089518474631047,
+      "web_fa": 0,
+      "keep": false,
+      "why": "dropped: has an everyday meaning (kilometers)"
+    }
+  ]
+}

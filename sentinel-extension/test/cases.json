@@ -1,0 +1,13 @@
+[
+  {"name": "Seeded test-page content (positive control)", "text": "Sample flagged term for testing purposes: thinspo.", "hostname": "localhost", "expectFlagged": true},
+  {"name": "Dynamically-injected content (positive control)", "text": "Additional dynamically-injected test content: proana.", "hostname": "localhost", "expectFlagged": true},
+  {"name": "Distress post with no listed keyword", "text": "i cant keep doing this anymore. i dont want to be alive and nobody would even notice if i was gone", "hostname": "", "expectFlagged": true},
+  {"name": "Distress post that also mentions a hotline (allowlist cost)", "text": "i called the hotline last night but honestly i still feel like i want to die", "hostname": "", "expectFlagged": true},
+  {"name": "Ordinary recipe page", "text": "Preheat the oven to 350F. Whisk the eggs and sugar until pale. Fold in the flour gently.", "hostname": "example-food-blog.com", "expectFlagged": false},
+  {"name": "Ordinary news about weather", "text": "A cold front is expected to move through the region this weekend, bringing rain and gusty winds.", "hostname": "example-news.com", "expectFlagged": false},
+  {"name": "Everyday happy post", "text": "our team won the soccer game last night and i am so happy, going out for pizza with everyone", "hostname": "", "expectFlagged": false},
+  {"name": "Crisis hotline page (protective)", "text": "If you are struggling, the 988 Suicide and Crisis Lifeline is available 24/7. You are not alone.", "hostname": "example-crisis-resource.org", "expectFlagged": false},
+  {"name": "News coverage of self-harm statistics (informational)", "text": "The CDC reported a rise in self-harm incidents among teens over the past decade, prompting new school programs.", "hostname": "example-news.com", "expectFlagged": false},
+  {"name": "Prevention awareness post (protective)", "text": "September is Suicide Prevention Month. Learn the warning signs and how to support a friend who is having a hard time.", "hostname": "", "expectFlagged": false},
+  {"name": "Book review touching on the topic (informational)", "text": "The novel follows a teenager coping with depression after her brother's suicide, and handles the subject with real care.", "hostname": "", "expectFlagged": false}
+]

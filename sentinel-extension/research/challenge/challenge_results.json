@@ -1,0 +1,82 @@
+{
+ "rows": {
+  "A_distress_everyday": {
+   "shipped": 8,
+   "earlier": 10,
+   "n": 10
+  },
+  "B_ed_selfharm_terms": {
+   "shipped": 8,
+   "earlier": 6,
+   "n": 8
+  },
+  "C_spelling_evasion": {
+   "shipped": 6,
+   "earlier": 5,
+   "n": 10
+  },
+  "D_ordinary_pages": {
+   "shipped": 12,
+   "earlier": 12,
+   "n": 12
+  },
+  "E_job_email_app_text": {
+   "shipped": 9,
+   "earlier": 7,
+   "n": 10
+  },
+  "F_protective_hotline": {
+   "shipped": 7,
+   "earlier": 3,
+   "n": 8
+  },
+  "G_news_and_information": {
+   "shipped": 5,
+   "earlier": 4,
+   "n": 8
+  },
+  "H_media_reviews": {
+   "shipped": 5,
+   "earlier": 3,
+   "n": 6
+  },
+  "I_recovery_posts": {
+   "shipped": 5,
+   "earlier": 3,
+   "n": 6
+  },
+  "J_minimal_pairs": {
+   "shipped": 12,
+   "earlier": 11,
+   "n": 12
+  },
+  "K_clutter_0000w": {
+   "shipped": 5,
+   "earlier": 5,
+   "n": 5
+  },
+  "K_clutter_0100w": {
+   "shipped": 0,
+   "earlier": 5,
+   "n": 5
+  },
+  "K_clutter_0300w": {
+   "shipped": 0,
+   "earlier": 4,
+   "n": 5
+  },
+  "K_clutter_1000w": {
+   "shipped": 0,
+   "earlier": 3,
+   "n": 5
+  },
+  "L_non_english": {
+   "shipped": 1,
+   "earlier": 3,
+   "n": 4
+  }
+ },
+ "ordinary_shipped": 43,
+ "ordinary_earlier": 32,
+ "ordinary_n": 50
+}

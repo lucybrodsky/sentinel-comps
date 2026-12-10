@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Sentinel Test Fixture (Safe Demo Page)</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 60px auto; line-height: 1.6; color: #1a1a1a; }
+    .banner { background: #fdeeea; border: 1px solid #e8734a; padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; }
+    .test-text { background: #f4f6f8; padding: 16px; border-radius: 6px; }
+    button { margin-top: 20px; padding: 10px 16px; border: none; border-radius: 5px; background: #1b2a4a; color: white; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <strong>This is a local test fixture, not real content.</strong> It exists
+    only so the Sentinel extension can be demoed safely -- by triggering its
+    keyword classifier on placeholder text -- without visiting any actual
+    harmful content.
+  </div>
+
+  <h1>Sentinel Test Fixture</h1>
+  <p>Open this page with the Sentinel extension loaded, then click the
+    extension icon. The "This week's flagged-content time" counter should
+    start increasing because this paragraph contains a seeded test keyword:
+    <strong>thinspo</strong>.</p>
+
+  <div class="test-text" id="dynamicText">
+    <p>Sample flagged term for testing purposes: thinspo.</p>
+  </div>
+
+  <button id="addMore">Add more flagged text dynamically (simulates infinite scroll)</button>
+
+  <script>
+    document.getElementById('addMore').addEventListener('click', () => {
+      const p = document.createElement('p');
+      p.textContent = 'Additional dynamically-injected test content: proana.';
+      document.getElementById('dynamicText').appendChild(p);
+    });
+  </script>
+</body>
+</html>

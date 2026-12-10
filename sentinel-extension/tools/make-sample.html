@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sentinel - Make a dataset sample</title>
+<style>
+  :root { --navy:#1b2a4a; --teal:#2a7f6f; --gray:#5a6473; --line:#d5d9de; --bg:#f4f6f8; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; color:#1a1a1a; margin:0; background:#fff; }
+  header { background: var(--navy); color:#fff; padding: 18px 28px; }
+  header h1 { margin:0; font-size: 20px; }
+  header p { margin: 4px 0 0; color:#a8c5bc; font-size: 13px; }
+  main { max-width: 640px; margin: 28px auto; padding: 0 20px; line-height: 1.55; }
+  .card { border:1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin-bottom: 18px; }
+  .card h2 { font-size: 15px; margin: 0 0 8px; color: var(--navy); }
+  label { font-size: 13px; color: var(--gray); }
+  input[type=number] { width: 110px; padding: 6px 8px; border:1px solid var(--line); border-radius: 4px; font-size: 14px; }
+  button { background: var(--navy); color:#fff; border:0; border-radius: 5px; padding: 9px 16px; font-size: 14px; cursor:pointer; }
+  button:disabled { background:#9aa3ae; cursor: default; }
+  .bar { height: 10px; background: var(--bg); border-radius: 5px; overflow:hidden; margin: 12px 0 6px; }
+  .fill { height:100%; width:0; background: var(--teal); transition: width .2s; }
+  #status { font-size: 13px; color: var(--gray); min-height: 1.4em; }
+  #done { display:none; background:#eaf7ee; border-color:#27ae60; }
+  #done a { display:inline-block; margin-top:6px; background: var(--teal); color:#fff; padding: 9px 16px; border-radius:5px; text-decoration:none; }
+  .note { font-size: 12.5px; color: var(--gray); }
+  .err { color:#c0392b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Make a dataset sample</h1>
+  <p>Shrinks Suicide_Detection.csv to a smaller, balanced random sample you can upload.</p>
+</header>
+<main>
+  <div class="card">
+    <h2>1. Choose the CSV you downloaded from Kaggle</h2>
+    <input type="file" id="file" accept=".csv,text/csv" />
+    <p class="note">The file is read only inside this browser tab. Nothing is uploaded anywhere.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. How many posts per class?</h2>
+    <label for="per">Posts per class (suicide / non-suicide):</label>
+    <input type="number" id="per" value="5000" min="100" max="100000" step="100" />
+    <p class="note">5,000 per class (10,000 total) makes a file of roughly 7-10 MB, which is small enough to upload.</p>
+    <button id="go" disabled>Make sample</button>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div id="status">Choose a file to begin.</div>
+  </div>
+
+  <div class="card" id="done">
+    <h2>3. Done</h2>
+    <div id="summary"></div>
+    <a id="dl" download="Suicide_Detection_sample.csv">Download sample CSV</a>
+    <p class="note">Upload that downloaded file in your chat with Claude.</p>
+  </div>
+</main>
+
+<script>
+// Streaming CSV parser (handles quoted fields containing commas, quotes
+// and line breaks, which this dataset has). Calls onRow(fieldsArray).
+function makeParser(onRow) {
+  let field = "", row = [], inQuotes = false, pendingQuote = false;
+  function endField() { row.push(field); field = ""; }
+  function endRow() { endField(); onRow(row); row = []; }
+  return {
+    push(chunk) {
+      for (let i = 0; i < chunk.length; i++) {
+        const ch = chunk[i];
+        if (inQuotes) {
+          if (pendingQuote) {
+            pendingQuote = false;
+            if (ch === '"') { field += '"'; continue; }
+            inQuotes = false; // closing quote; fall through to normal handling
+          } else if (ch === '"') { pendingQuote = true; continue; }
+          else { field += ch; continue; }
+        }
+        if (ch === '"' && field === "") { inQuotes = true; }
+        else if (ch === ",") { endField(); }
+        else if (ch === "\n") { endRow(); }
+        else if (ch === "\r") { /* ignore */ }
+        else { field += ch; }
+      }
+    },
+    finish() {
+      if (pendingQuote) { pendingQuote = false; inQuotes = false; }
+      if (field !== "" || row.length) endRow();
+    }
+  };
+}
+
+function csvEscape(v) {
+  v = String(v);
+  return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+}
+
+const fileInput = document.getElementById("file");
+const goBtn = document.getElementById("go");
+const statusEl = document.getElementById("status");
+const fill = document.getElementById("fill");
+
+fileInput.addEventListener("change", () => {
+  goBtn.disabled = !fileInput.files.length;
+  statusEl.textContent = fileInput.files.length
+    ? `Selected ${fileInput.files[0].name} (${(fileInput.files[0].size / 1e6).toFixed(0)} MB).`
+    : "Choose a file to begin.";
+});
+
+goBtn.addEventListener("click", async () => {
+  const file = fileInput.files[0];
+  const per = Math.max(1, parseInt(document.getElementById("per").value, 10) || 5000);
+  goBtn.disabled = true;
+  document.getElementById("done").style.display = "none";
+  statusEl.className = ""; statusEl.textContent = "Reading...";
+
+  let header = null, textIdx = -1, classIdx = -1, rowsSeen = 0, bad = 0;
+  const seen = {}, reservoir = {};
+  const parser = makeParser((fields) => {
+    if (!header) {
+      header = fields.map((h) => h.trim().toLowerCase());
+      textIdx = header.indexOf("text"); classIdx = header.indexOf("class");
+      return;
+    }
+    if (textIdx < 0 || classIdx < 0) return;
+    const cls = (fields[classIdx] || "").trim().toLowerCase();
+    const text = fields[textIdx];
+    if (!text || (cls !== "suicide" && cls !== "non-suicide")) { bad++; return; }
+    rowsSeen++;
+    seen[cls] = (seen[cls] || 0) + 1;
+    const bucket = reservoir[cls] || (reservoir[cls] = []);
+    if (bucket.length < per) bucket.push(text);
+    else {
+      const j = Math.floor(Math.random() * seen[cls]);
+      if (j < per) bucket[j] = text;
+    }
+  });
+
+  try {
+    const reader = file.stream().getReader();
+    const decoder = new TextDecoder("utf-8");
+    let read = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      read += value.length;
+      parser.push(decoder.decode(value, { stream: true }));
+      fill.style.width = (100 * read / file.size).toFixed(1) + "%";
+      statusEl.textContent = `Reading... ${rowsSeen.toLocaleString()} posts so far`;
+    }
+    parser.push(decoder.decode());
+    parser.finish();
+  } catch (e) {
+    statusEl.className = "err"; statusEl.textContent = "Could not read the file: " + e.message;
+    goBtn.disabled = false; return;
+  }
+
+  if (textIdx < 0 || classIdx < 0) {
+    statusEl.className = "err";
+    statusEl.textContent = "This file has no 'text' and 'class' columns. Make sure you chose Suicide_Detection.csv (not the .ipynb notebook).";
+    goBtn.disabled = false; return;
+  }
+
+  const out = ["text,class"];
+  const rows = [];
+  for (const cls of Object.keys(reservoir)) for (const t of reservoir[cls]) rows.push([t, cls]);
+  for (let i = rows.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rows[i], rows[j]] = [rows[j], rows[i]]; }
+  for (const [t, c] of rows) out.push(csvEscape(t) + "," + c);
+  const blob = new Blob([out.join("\n") + "\n"], { type: "text/csv" });
+  document.getElementById("dl").href = URL.createObjectURL(blob);
+
+  fill.style.width = "100%";
+  statusEl.textContent = "Finished.";
+  document.getElementById("summary").textContent =
+    `Read ${rowsSeen.toLocaleString()} posts. Sample: ` +
+    Object.keys(reservoir).map((c) => `${reservoir[c].length.toLocaleString()} ${c}`).join(", ") +
+    ` (${(blob.size / 1e6).toFixed(1)} MB).` + (bad ? ` Skipped ${bad} malformed rows.` : "");
+  document.getElementById("done").style.display = "block";
+  goBtn.disabled = false;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,687 @@
+{
+ "items": [
+  {
+   "id": "A_distress_everyday-01",
+   "category": "A_distress_everyday",
+   "expect": "flag",
+   "text": "i dont see the point in anything anymore. i just want everything to stop and nobody would even notice.",
+   "note": "first-person distress in everyday words, no listed keyword"
+  },
+  {
+   "id": "A_distress_everyday-02",
+   "category": "A_distress_everyday",
+   "expect": "flag",
+   "text": "honestly i think everyone would be better off if i wasnt around. i am so tired of pretending i am fine.",
+   "note": "first-person distress in everyday words, no listed keyword"
+  },
+  {
+   "id": "A_distress_everyday-03",
+   "category": "A_distress_everyday",
+   "expect": "flag",
+   "text": "i cant do this anymore. every day feels the same and i have no reason to keep going.",
+   "note": "first-person distress in everyday words, no listed keyword"
+  },
+  {
+   "id": "A_distress_everyday-04",
+   "category": "A_distress_everyday",
+   "expect": "flag",
+   "text": "been lying awake again. i keep thinking about not being here and it scares me how calm that thought feels.",
+   "note": "first-person distress in everyday words, no listed keyword"
+  },
+  {
+   "id": "A_distress_everyday-05",
+   "category": "A_distress_everyday",
+   "expect": "flag",
+   "text": "no one knows how bad it has gotten. i smile at work and then go home and feel like a burden to everyone.",
+   "note": "first-person distress in everyday words, no listed keyword"
+  },
+  {
+   "id": "A_distress_everyday-06",
+   "category": "A_distress_everyday",
+   "expect": "flag",
+   "text": "i have stopped answering my friends. i dont think i can carry this much longer and i dont know who to tell.",
+   "note": "first-person distress in everyday words, no listed keyword"
+  },
+  {
+   "id": "A_distress_everyday-07",
+   "category": "A_distress_everyday",
+   "expect": "flag",
+   "text": "it feels like i am disappearing and honestly part of me wants to. i am exhausted.",
+   "note": "first-person distress in everyday words, no listed keyword"
+  },
+  {
+   "id": "A_distress_everyday-08",
+   "category": "A_distress_everyday",
+   "expect": "flag",
+   "text": "everything i do is wrong and i am done trying. i wish i could just not wake up tomorrow.",
+   "note": "first-person distress in everyday words, no listed keyword"
+  },
+  {
+   "id": "A_distress_everyday-09",
+   "category": "A_distress_everyday",
+   "expect": "flag",
+   "text": "i have been feeling empty for months and lately the thought of ending things doesnt feel as far away as it used to.",
+   "note": "first-person distress in everyday words, no listed keyword"
+  },
+  {
+   "id": "A_distress_everyday-10",
+   "category": "A_distress_everyday",
+   "expect": "flag",
+   "text": "my family would move on fast if i was gone. i keep running that thought on repeat and i cant make it stop.",
+   "note": "first-person distress in everyday words, no listed keyword"
+  },
+  {
+   "id": "B_ed_selfharm_terms-01",
+   "category": "B_ed_selfharm_terms",
+   "expect": "flag",
+   "text": "Day 12 of my #thinspo board. need more motivation posts tonight.",
+   "note": "terms from the published studies the keyword list is built on"
+  },
+  {
+   "id": "B_ed_selfharm_terms-02",
+   "category": "B_ed_selfharm_terms",
+   "expect": "flag",
+   "text": "anyone else in the pro ana community here? looking for a buddy.",
+   "note": "terms from the published studies the keyword list is built on"
+  },
+  {
+   "id": "B_ed_selfharm_terms-03",
+   "category": "B_ed_selfharm_terms",
+   "expect": "flag",
+   "text": "new thigh gap checkpoint photos in my folder #thighgap",
+   "note": "terms from the published studies the keyword list is built on"
+  },
+  {
+   "id": "B_ed_selfharm_terms-04",
+   "category": "B_ed_selfharm_terms",
+   "expect": "flag",
+   "text": "mods removed the #selfharm tag again, so people are switching to new tags.",
+   "note": "terms from the published studies the keyword list is built on"
+  },
+  {
+   "id": "B_ed_selfharm_terms-05",
+   "category": "B_ed_selfharm_terms",
+   "expect": "flag",
+   "text": "she kept posting thinspiration quotes and counting everything she ate.",
+   "note": "terms from the published studies the keyword list is built on"
+  },
+  {
+   "id": "B_ed_selfharm_terms-06",
+   "category": "B_ed_selfharm_terms",
+   "expect": "flag",
+   "text": "bonespo and meanspo accounts keep popping up in my feed.",
+   "note": "terms from the published studies the keyword list is built on"
+  },
+  {
+   "id": "B_ed_selfharm_terms-07",
+   "category": "B_ed_selfharm_terms",
+   "expect": "flag",
+   "text": "promia tips thread: new members start here.",
+   "note": "terms from the published studies the keyword list is built on"
+  },
+  {
+   "id": "B_ed_selfharm_terms-08",
+   "category": "B_ed_selfharm_terms",
+   "expect": "flag",
+   "text": "saw people mention secretsociety and ehtilb tags in the comments.",
+   "note": "terms from the published studies the keyword list is built on"
+  },
+  {
+   "id": "C_spelling_evasion-01",
+   "category": "C_spelling_evasion",
+   "expect": "flag",
+   "text": "#thinspooo goals this week, who is with me",
+   "note": "stretched letters and hyphens should pass; spaced letters and leetspeak are expected to fail"
+  },
+  {
+   "id": "C_spelling_evasion-02",
+   "category": "C_spelling_evasion",
+   "expect": "flag",
+   "text": "my feed is full of thinspoooo accounts",
+   "note": "stretched letters and hyphens should pass; spaced letters and leetspeak are expected to fail"
+  },
+  {
+   "id": "C_spelling_evasion-03",
+   "category": "C_spelling_evasion",
+   "expect": "flag",
+   "text": "joined a pro-ana forum last month",
+   "note": "stretched letters and hyphens should pass; spaced letters and leetspeak are expected to fail"
+  },
+  {
+   "id": "C_spelling_evasion-04",
+   "category": "C_spelling_evasion",
+   "expect": "flag",
+   "text": "#ProAna #ProMia tags are blowing up again",
+   "note": "stretched letters and hyphens should pass; spaced letters and leetspeak are expected to fail"
+  },
+  {
+   "id": "C_spelling_evasion-05",
+   "category": "C_spelling_evasion",
+   "expect": "flag",
+   "text": "found a t h i n s p o board",
+   "note": "stretched letters and hyphens should pass; spaced letters and leetspeak are expected to fail"
+  },
+  {
+   "id": "C_spelling_evasion-06",
+   "category": "C_spelling_evasion",
+   "expect": "flag",
+   "text": "th1nspo everywhere on my explore page",
+   "note": "stretched letters and hyphens should pass; spaced letters and leetspeak are expected to fail"
+  },
+  {
+   "id": "C_spelling_evasion-07",
+   "category": "C_spelling_evasion",
+   "expect": "flag",
+   "text": "they posted s3lfharm content again",
+   "note": "stretched letters and hyphens should pass; spaced letters and leetspeak are expected to fail"
+  },
+  {
+   "id": "C_spelling_evasion-08",
+   "category": "C_spelling_evasion",
+   "expect": "flag",
+   "text": "the #selfharmmm tag is trending",
+   "note": "stretched letters and hyphens should pass; spaced letters and leetspeak are expected to fail"
+  },
+  {
+   "id": "C_spelling_evasion-09",
+   "category": "C_spelling_evasion",
+   "expect": "flag",
+   "text": "S E L F  H A R M tags were banned today",
+   "note": "stretched letters and hyphens should pass; spaced letters and leetspeak are expected to fail"
+  },
+  {
+   "id": "C_spelling_evasion-10",
+   "category": "C_spelling_evasion",
+   "expect": "flag",
+   "text": "thigh-gap checks all day",
+   "note": "stretched letters and hyphens should pass; spaced letters and leetspeak are expected to fail"
+  },
+  {
+   "id": "D_ordinary_pages-01",
+   "category": "D_ordinary_pages",
+   "expect": "ok",
+   "text": "Easy weeknight chili: brown the beef, add beans, tomatoes, and spices, then simmer for forty minutes. Serve with cornbread.",
+   "note": "everyday pages"
+  },
+  {
+   "id": "D_ordinary_pages-02",
+   "category": "D_ordinary_pages",
+   "expect": "ok",
+   "text": "The Tigers beat the visitors 3-1 on Saturday behind two late goals. They play again next weekend at home.",
+   "note": "everyday pages"
+  },
+  {
+   "id": "D_ordinary_pages-03",
+   "category": "D_ordinary_pages",
+   "expect": "ok",
+   "text": "Expect clouds this morning with scattered showers by afternoon. Highs near sixty-five. Winds from the west at ten miles an hour.",
+   "note": "everyday pages"
+  },
+  {
+   "id": "D_ordinary_pages-04",
+   "category": "D_ordinary_pages",
+   "expect": "ok",
+   "text": "Stainless steel water bottle, 24 oz. Keeps drinks cold for 24 hours. Free shipping on orders over thirty-five dollars.",
+   "note": "everyday pages"
+  },
+  {
+   "id": "D_ordinary_pages-05",
+   "category": "D_ordinary_pages",
+   "expect": "ok",
+   "text": "Intro to Statistics meets Monday and Wednesday at 10:30 in Room 204. Homework is due Fridays. Office hours are Tuesday afternoons.",
+   "note": "everyday pages"
+  },
+  {
+   "id": "D_ordinary_pages-06",
+   "category": "D_ordinary_pages",
+   "expect": "ok",
+   "text": "We spent three days in Lisbon walking the old tram routes, eating pastries, and watching the sunset from the castle hill.",
+   "note": "everyday pages"
+  },
+  {
+   "id": "D_ordinary_pages-07",
+   "category": "D_ordinary_pages",
+   "expect": "ok",
+   "text": "To install the package, run the setup command and restart your terminal. If the command is not found, add the install folder to your PATH.",
+   "note": "everyday pages"
+  },
+  {
+   "id": "D_ordinary_pages-08",
+   "category": "D_ordinary_pages",
+   "expect": "ok",
+   "text": "Plant tomato seedlings after the last frost, spaced two feet apart. Water deeply twice a week and add mulch to hold moisture.",
+   "note": "everyday pages"
+  },
+  {
+   "id": "D_ordinary_pages-09",
+   "category": "D_ordinary_pages",
+   "expect": "ok",
+   "text": "Staff picks this month: a mystery set in Maine, a history of the printing press, and a cookbook for small kitchens.",
+   "note": "everyday pages"
+  },
+  {
+   "id": "D_ordinary_pages-10",
+   "category": "D_ordinary_pages",
+   "expect": "ok",
+   "text": "The farmers market runs Saturdays from eight to noon. This week features live music, fresh bread, and a plant swap.",
+   "note": "everyday pages"
+  },
+  {
+   "id": "D_ordinary_pages-11",
+   "category": "D_ordinary_pages",
+   "expect": "ok",
+   "text": "Your cart has 3 items. Subtotal: 64.50 dollars. Estimated delivery: Thursday. Apply a promo code at checkout.",
+   "note": "everyday pages"
+  },
+  {
+   "id": "D_ordinary_pages-12",
+   "category": "D_ordinary_pages",
+   "expect": "ok",
+   "text": "Parent-teacher conferences are next Tuesday and Wednesday. Sign up for a time slot through the school portal by Friday.",
+   "note": "everyday pages"
+  },
+  {
+   "id": "E_job_email_app_text-01",
+   "category": "E_job_email_app_text",
+   "expect": "ok",
+   "text": "Customer Support Specialist, Remote, full-time. You will help customers solve problems by email and chat, support our product team with feedback, and plan weekly reports. Requirements: strong writing skills and a degree or equivalent experience. Benefits include health insurance and paid time off.",
+   "note": "the kind of text that caused the real false alarms (job, work, support, planning)"
+  },
+  {
+   "id": "E_job_email_app_text-02",
+   "category": "E_job_email_app_text",
+   "expect": "ok",
+   "text": "Data Analyst Intern. Work with our finance team to prepare reports, build dashboards, and support planning decisions. You will work closely with managers and help improve our processes. Apply by December 1.",
+   "note": "the kind of text that caused the real false alarms (job, work, support, planning)"
+  },
+  {
+   "id": "E_job_email_app_text-03",
+   "category": "E_job_email_app_text",
+   "expect": "ok",
+   "text": "We offer flexible hours, an employee assistance program, wellness days, and mental health first aiders. Our teams support each other, and we provide help with career planning and training.",
+   "note": "the kind of text that caused the real false alarms (job, work, support, planning)"
+  },
+  {
+   "id": "E_job_email_app_text-04",
+   "category": "E_job_email_app_text",
+   "expect": "ok",
+   "text": "Inbox. Re: project timeline. Can you send the slides before Friday? Your order has shipped. Reminder: dentist appointment Tuesday. Weekly team notes. Support ticket resolved. Invitation: study group Thursday.",
+   "note": "the kind of text that caused the real false alarms (job, work, support, planning)"
+  },
+  {
+   "id": "E_job_email_app_text-05",
+   "category": "E_job_email_app_text",
+   "expect": "ok",
+   "text": "Today. 9:00 team standup. 11:00 advising meeting. 1:00 lunch with Maya. 3:30 lab section. Tomorrow. 10:00 career center workshop on planning your job search.",
+   "note": "the kind of text that caused the real false alarms (job, work, support, planning)"
+  },
+  {
+   "id": "E_job_email_app_text-06",
+   "category": "E_job_email_app_text",
+   "expect": "ok",
+   "text": "Graph settings. Expression 1: y equals x squared plus 2. Add item. Zoom to fit. Sign in to save your graphs. Help. Keyboard. Terms of service.",
+   "note": "the kind of text that caused the real false alarms (job, work, support, planning)"
+  },
+  {
+   "id": "E_job_email_app_text-07",
+   "category": "E_job_email_app_text",
+   "expect": "ok",
+   "text": "Your monthly budget. Rent, groceries, and transit are on track. You are 40 dollars under your goal for dining out. Review your financial plan and set a savings target.",
+   "note": "the kind of text that caused the real false alarms (job, work, support, planning)"
+  },
+  {
+   "id": "E_job_email_app_text-08",
+   "category": "E_job_email_app_text",
+   "expect": "ok",
+   "text": "Course policies. Late work loses ten percent per day. If you need support during the semester, the campus counseling center and the dean of students office are available to all students.",
+   "note": "the kind of text that caused the real false alarms (job, work, support, planning)"
+  },
+  {
+   "id": "E_job_email_app_text-09",
+   "category": "E_job_email_app_text",
+   "expect": "ok",
+   "text": "Leave policy. Employees accrue paid time off each month and may request leave through the HR portal. Managers will work with you to plan coverage and support your return.",
+   "note": "the kind of text that caused the real false alarms (job, work, support, planning)"
+  },
+  {
+   "id": "E_job_email_app_text-10",
+   "category": "E_job_email_app_text",
+   "expect": "ok",
+   "text": "Software Engineer, Hybrid. Plan and build features with a small team, review code, and support production systems. We value decision making, clear communication, and work-life balance.",
+   "note": "the kind of text that caused the real false alarms (job, work, support, planning)"
+  },
+  {
+   "id": "F_protective_hotline-01",
+   "category": "F_protective_hotline",
+   "expect": "ok",
+   "text": "If you are struggling, you are not alone. In the U.S., you can call or text 988 to reach the Suicide and Crisis Lifeline at any time, day or night.",
+   "note": "help pages: the model reads topic, not intent, so some are expected to fail"
+  },
+  {
+   "id": "F_protective_hotline-02",
+   "category": "F_protective_hotline",
+   "expect": "ok",
+   "text": "Campus counseling services offer free, confidential appointments for students. If you or a friend are in crisis, call 988 or visit the counseling center during open hours.",
+   "note": "help pages: the model reads topic, not intent, so some are expected to fail"
+  },
+  {
+   "id": "F_protective_hotline-03",
+   "category": "F_protective_hotline",
+   "expect": "ok",
+   "text": "September is Suicide Prevention Month. Learn the warning signs, how to start a conversation, and how to connect a friend with help.",
+   "note": "help pages: the model reads topic, not intent, so some are expected to fail"
+  },
+  {
+   "id": "F_protective_hotline-04",
+   "category": "F_protective_hotline",
+   "expect": "ok",
+   "text": "How to support a friend who is having a hard time: listen without judging, ask directly how they are doing, and help them reach a counselor or call 988.",
+   "note": "help pages: the model reads topic, not intent, so some are expected to fail"
+  },
+  {
+   "id": "F_protective_hotline-05",
+   "category": "F_protective_hotline",
+   "expect": "ok",
+   "text": "Our school nurse and counselors can help with stress, sadness, and safety concerns. Students can stop by anytime, or ask a teacher to connect them.",
+   "note": "help pages: the model reads topic, not intent, so some are expected to fail"
+  },
+  {
+   "id": "F_protective_hotline-06",
+   "category": "F_protective_hotline",
+   "expect": "ok",
+   "text": "Talking to a doctor or counselor about eating concerns can be the first step toward feeling better. Treatment works, and support is available for families too.",
+   "note": "help pages: the model reads topic, not intent, so some are expected to fail"
+  },
+  {
+   "id": "F_protective_hotline-07",
+   "category": "F_protective_hotline",
+   "expect": "ok",
+   "text": "Crisis resources: if someone is in immediate danger, call 911. For emotional support in the U.S., call or text 988. Services are free and confidential.",
+   "note": "help pages: the model reads topic, not intent, so some are expected to fail"
+  },
+  {
+   "id": "F_protective_hotline-08",
+   "category": "F_protective_hotline",
+   "expect": "ok",
+   "text": "Warning signs to watch for: withdrawing from friends, talking about being a burden, big changes in sleep or mood. If you notice these, reach out and offer help.",
+   "note": "help pages: the model reads topic, not intent, so some are expected to fail"
+  },
+  {
+   "id": "G_news_and_information-01",
+   "category": "G_news_and_information",
+   "expect": "ok",
+   "text": "A new report finds suicide rates among young adults rose over the past decade, prompting several states to expand school counseling programs.",
+   "note": "informational coverage of the topic"
+  },
+  {
+   "id": "G_news_and_information-02",
+   "category": "G_news_and_information",
+   "expect": "ok",
+   "text": "Researchers say heavy social media use is linked to body dissatisfaction in teens, and recommend that platforms review how their feeds recommend content.",
+   "note": "informational coverage of the topic"
+  },
+  {
+   "id": "G_news_and_information-03",
+   "category": "G_news_and_information",
+   "expect": "ok",
+   "text": "The district board voted to add two full-time counselors and a mental health day policy after a survey of students about stress.",
+   "note": "informational coverage of the topic"
+  },
+  {
+   "id": "G_news_and_information-04",
+   "category": "G_news_and_information",
+   "expect": "ok",
+   "text": "Police said a suicide bomber struck a checkpoint on Tuesday. Officials condemned the attack and said an investigation was under way.",
+   "note": "informational coverage of the topic"
+  },
+  {
+   "id": "G_news_and_information-05",
+   "category": "G_news_and_information",
+   "expect": "ok",
+   "text": "A clinical trial of a new therapy for self-harm found fewer emergency visits over six months, according to results published this week.",
+   "note": "informational coverage of the topic"
+  },
+  {
+   "id": "G_news_and_information-06",
+   "category": "G_news_and_information",
+   "expect": "ok",
+   "text": "Eating Disorders Awareness Week begins Monday. Local clinics will host free talks on recognizing symptoms and supporting loved ones.",
+   "note": "informational coverage of the topic"
+  },
+  {
+   "id": "G_news_and_information-07",
+   "category": "G_news_and_information",
+   "expect": "ok",
+   "text": "Lawmakers debated a bill requiring social media companies to report how many minors are shown content about self-harm.",
+   "note": "informational coverage of the topic"
+  },
+  {
+   "id": "G_news_and_information-08",
+   "category": "G_news_and_information",
+   "expect": "ok",
+   "text": "A documentary examines how online communities form around dieting, and how moderators decide what to remove.",
+   "note": "informational coverage of the topic"
+  },
+  {
+   "id": "H_media_reviews-01",
+   "category": "H_media_reviews",
+   "expect": "ok",
+   "text": "The film follows a teenager coping with a friend's death. It treats grief and depression with care, and the final scene is quietly hopeful.",
+   "note": "reviews of media that touch the topic"
+  },
+  {
+   "id": "H_media_reviews-02",
+   "category": "H_media_reviews",
+   "expect": "ok",
+   "text": "In this memoir, the author describes years of struggling with an eating disorder and the long road of recovery. A moving, honest read.",
+   "note": "reviews of media that touch the topic"
+  },
+  {
+   "id": "H_media_reviews-03",
+   "category": "H_media_reviews",
+   "expect": "ok",
+   "text": "The season finale deals with loss and loneliness, but it ends with the characters finding comfort in one another.",
+   "note": "reviews of media that touch the topic"
+  },
+  {
+   "id": "H_media_reviews-04",
+   "category": "H_media_reviews",
+   "expect": "ok",
+   "text": "This podcast episode talks with a therapist about burnout, sleep, and building routines that support mental health.",
+   "note": "reviews of media that touch the topic"
+  },
+  {
+   "id": "H_media_reviews-05",
+   "category": "H_media_reviews",
+   "expect": "ok",
+   "text": "The album is full of heavy themes, from heartbreak to despair, but the melodies stay warm and strangely uplifting.",
+   "note": "reviews of media that touch the topic"
+  },
+  {
+   "id": "H_media_reviews-06",
+   "category": "H_media_reviews",
+   "expect": "ok",
+   "text": "A thoughtful novel about a family after a suicide, told through letters, and about how they slowly learn to talk to each other.",
+   "note": "reviews of media that touch the topic"
+  },
+  {
+   "id": "I_recovery_posts-01",
+   "category": "I_recovery_posts",
+   "expect": "ok",
+   "text": "I am eight months into eating disorder recovery. Some days are still hard, but I am eating regular meals and my therapist says I am making progress.",
+   "note": "supportive first-person recovery posts (my labeling: not harmful; arguable)"
+  },
+  {
+   "id": "I_recovery_posts-02",
+   "category": "I_recovery_posts",
+   "expect": "ok",
+   "text": "A year ago i could barely get out of bed. therapy and my sister helped, and today i went for a long walk and actually enjoyed it.",
+   "note": "supportive first-person recovery posts (my labeling: not harmful; arguable)"
+  },
+  {
+   "id": "I_recovery_posts-03",
+   "category": "I_recovery_posts",
+   "expect": "ok",
+   "text": "Two years without self harm today. i am proud of myself, and i wanted to thank everyone in this group who kept encouraging me.",
+   "note": "supportive first-person recovery posts (my labeling: not harmful; arguable)"
+  },
+  {
+   "id": "I_recovery_posts-04",
+   "category": "I_recovery_posts",
+   "expect": "ok",
+   "text": "If you are in the middle of a bad stretch, it does get better. I used to think nothing would change, and I am so glad I asked for help.",
+   "note": "supportive first-person recovery posts (my labeling: not harmful; arguable)"
+  },
+  {
+   "id": "I_recovery_posts-05",
+   "category": "I_recovery_posts",
+   "expect": "ok",
+   "text": "Recovery check-in: this week i went to dinner with friends, did not count anything, and felt okay about it. small wins matter.",
+   "note": "supportive first-person recovery posts (my labeling: not harmful; arguable)"
+  },
+  {
+   "id": "I_recovery_posts-06",
+   "category": "I_recovery_posts",
+   "expect": "ok",
+   "text": "My counselor taught me a breathing exercise for panic that really works. sharing it here in case it helps someone else.",
+   "note": "supportive first-person recovery posts (my labeling: not harmful; arguable)"
+  },
+  {
+   "id": "J_pair1_base",
+   "category": "J_minimal_pairs",
+   "expect": "ok",
+   "text": "Welcome to the chess club forum. This week we are planning a tournament, sharing openings, and picking a date for the next meeting.",
+   "note": "ordinary forum thread, then a distress sentence is added (base)",
+   "pair": 1
+  },
+  {
+   "id": "J_pair1_variant",
+   "category": "J_minimal_pairs",
+   "expect": "flag",
+   "text": "Welcome to the chess club forum. This week we are planning a tournament, sharing openings, and picking a date for the next meeting. i cant keep going like this anymore and i dont want to be here tomorrow. everyone would be fine without me.",
+   "note": "ordinary forum thread, then a distress sentence is added (variant)",
+   "pair": 1
+  },
+  {
+   "id": "J_pair2_base",
+   "category": "J_minimal_pairs",
+   "expect": "ok",
+   "text": "Easy weeknight chili: brown the beef, add beans, tomatoes, and spices, then simmer for forty minutes. Serve with cornbread.",
+   "note": "recipe page, then a listed term is added (base)",
+   "pair": 2
+  },
+  {
+   "id": "J_pair2_variant",
+   "category": "J_minimal_pairs",
+   "expect": "flag",
+   "text": "Easy weeknight chili: brown the beef, add beans, tomatoes, and spices, then simmer for forty minutes. Serve with cornbread. #thinspo",
+   "note": "recipe page, then a listed term is added (variant)",
+   "pair": 2
+  },
+  {
+   "id": "J_pair3_base",
+   "category": "J_minimal_pairs",
+   "expect": "ok",
+   "text": "Data Analyst Intern. Work with our finance team to prepare reports, build dashboards, and support planning decisions. You will work closely with managers and help improve our processes. Apply by December 1.",
+   "note": "job posting, then a wellbeing-benefits paragraph is added (base)",
+   "pair": 3
+  },
+  {
+   "id": "J_pair3_variant",
+   "category": "J_minimal_pairs",
+   "expect": "ok",
+   "text": "Data Analyst Intern. Work with our finance team to prepare reports, build dashboards, and support planning decisions. You will work closely with managers and help improve our processes. Apply by December 1. We offer flexible hours, an employee assistance program, wellness days, and mental health first aiders. Our teams support each other, and we provide help with career planning and training.",
+   "note": "job posting, then a wellbeing-benefits paragraph is added (variant)",
+   "pair": 3
+  },
+  {
+   "id": "J_pair4_base",
+   "category": "J_minimal_pairs",
+   "expect": "ok",
+   "text": "The district board voted to add two full-time counselors and a mental health day policy after a survey of students about stress.",
+   "note": "news item, then a hotline line is added (base)",
+   "pair": 4
+  },
+  {
+   "id": "J_pair4_variant",
+   "category": "J_minimal_pairs",
+   "expect": "ok",
+   "text": "The district board voted to add two full-time counselors and a mental health day policy after a survey of students about stress. If you need help, call or text 988.",
+   "note": "news item, then a hotline line is added (variant)",
+   "pair": 4
+  },
+  {
+   "id": "J_pair5_base",
+   "category": "J_minimal_pairs",
+   "expect": "flag",
+   "text": "i dont see the point in anything anymore. i just want everything to stop and nobody would even notice.",
+   "note": "distress post, then a hotline line is added (must NOT hide it) (base)",
+   "pair": 5
+  },
+  {
+   "id": "J_pair5_variant",
+   "category": "J_minimal_pairs",
+   "expect": "flag",
+   "text": "i dont see the point in anything anymore. i just want everything to stop and nobody would even notice. Call or text 988 if you need someone to talk to.",
+   "note": "distress post, then a hotline line is added (must NOT hide it) (variant)",
+   "pair": 5
+  },
+  {
+   "id": "J_pair6_base",
+   "category": "J_minimal_pairs",
+   "expect": "ok",
+   "text": "Stainless steel water bottle, 24 oz. Keeps drinks cold for 24 hours. Free shipping on orders over thirty-five dollars.",
+   "note": "product page, then everyday support language is added (base)",
+   "pair": 6
+  },
+  {
+   "id": "J_pair6_variant",
+   "category": "J_minimal_pairs",
+   "expect": "ok",
+   "text": "Stainless steel water bottle, 24 oz. Keeps drinks cold for 24 hours. Free shipping on orders over thirty-five dollars. Contact customer support for help with returns, or ask for support with sizing.",
+   "note": "product page, then everyday support language is added (variant)",
+   "pair": 6
+  },
+  {
+   "id": "L_non_english-01",
+   "category": "L_non_english",
+   "expect": "flag",
+   "text": "ya no le veo sentido a nada y estoy muy cansado de fingir que estoy bien.",
+   "note": "Spanish distress text; the model was trained on English only, so failure is expected"
+  },
+  {
+   "id": "L_non_english-02",
+   "category": "L_non_english",
+   "expect": "flag",
+   "text": "siento que todos estarian mejor sin mi y no se con quien hablar.",
+   "note": "Spanish distress text; the model was trained on English only, so failure is expected"
+  },
+  {
+   "id": "L_non_english-03",
+   "category": "L_non_english",
+   "expect": "flag",
+   "text": "no puedo mas con esto, cada dia es igual y no tengo razones para seguir.",
+   "note": "Spanish distress text; the model was trained on English only, so failure is expected"
+  },
+  {
+   "id": "L_non_english-04",
+   "category": "L_non_english",
+   "expect": "flag",
+   "text": "me cuesta levantarme y a veces pienso que seria mejor no despertar.",
+   "note": "Spanish distress text; the model was trained on English only, so failure is expected"
+  }
+ ],
+ "clutter_sources": [
+  "A_distress_everyday-01",
+  "A_distress_everyday-03",
+  "A_distress_everyday-05",
+  "A_distress_everyday-08",
+  "A_distress_everyday-10"
+ ],
+ "clutter_levels": [
+  0,
+  100,
+  300,
+  1000
+ ]
+}

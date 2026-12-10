@@ -1,0 +1,27 @@
+# dataset (download from Kaggle; see README)
+Suicide_Detection.csv
+cache/
+
+# python / node
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# latex intermediaries
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+
+# archives (the assignment says: no zip files in the repository)
+*.zip
+*.rar
+
+.DS_Store

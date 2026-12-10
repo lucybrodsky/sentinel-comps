@@ -1,0 +1,109 @@
+{
+ "browser": "headless Chromium (Playwright), Linux",
+ "checks": [
+  {
+   "name": "everyday page is not flagged",
+   "ok": true,
+   "detail": "score 0.0378598772123518"
+  },
+  {
+   "name": "research-listed term is flagged by the keyword list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "disguised spelling (th1nsp0, t h i n s p o) is flagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "going back to an everyday page clears the flag",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "short post inside 400 words of menus is flagged (v0.3 missed it)",
+   "ok": true,
+   "detail": "score 0.99, flagged pieces 1"
+  },
+  {
+   "name": "timing: post on screen 10 s is counted within 2 s (about 1.5 s start-up lag)",
+   "ok": true,
+   "detail": "on screen 10 s, counted 8.5 s"
+  },
+  {
+   "name": "feed: exactly one of eight posts is flagged",
+   "ok": true,
+   "detail": "flagged pieces 1"
+  },
+  {
+   "name": "feed: nothing counted while the flagged post is off screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feed: indicator appears when the post scrolls into view",
+   "ok": true,
+   "detail": "Sentinel is counting: flagged content is on screen"
+  },
+  {
+   "name": "timing: post scrolled into view for 8 s is counted within 1.5 s",
+   "ok": true,
+   "detail": "counted 8.0 s"
+  },
+  {
+   "name": "timing: 0 s counted for 4 s scrolled away",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "blur: flagged post is blurred, and 0 s counted while blurred",
+   "ok": true,
+   "detail": "Sentinel blurred a flagged post. Click it to show it."
+  },
+  {
+   "name": "blur: after clicking to show it, 5 s on screen is counted within 1.5 s",
+   "ok": true,
+   "detail": "counted 5.0 s"
+  },
+  {
+   "name": "timing: 0 s counted while another tab is in front",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "timing: counting resumes when the tab comes back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "never-read list: page is not read and not counted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "three passes of the 30-minute limit give three strikes and the reach-out prompt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "stored data contains no page text",
+   "ok": true,
+   "detail": "dailyExposure, lastResult, modelInfo, notifyState, profile, settings, weeklyExposure"
+  }
+ ],
+ "timing_tests": [
+  {
+   "shown": 10,
+   "counted": 8.505000000000003
+  },
+  {
+   "shown": 8,
+   "counted": 7.998999999999999
+  },
+  {
+   "shown": 5,
+   "counted": 5.0070000000000014
+  }
+ ]
+}

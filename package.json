@@ -1,0 +1,8 @@
+{
+  "name": "sentinel-comps",
+  "private": true,
+  "description": "Test dependencies for the Sentinel extension (real-browser tests).",
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

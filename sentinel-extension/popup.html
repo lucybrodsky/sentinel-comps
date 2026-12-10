@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="dot"></div><h1>Sentinel</h1></div>
+    <button id="settingsBtn" class="linkbtn" type="button">Settings</button>
+  </header>
+
+  <!-- Shown once the user has passed their limit three times this week -->
+  <section id="escalation" class="escalation" hidden>
+    <div class="esc-title">Time to reach out?</div>
+    <div class="esc-body" id="escBody"></div>
+    <div class="esc-actions">
+      <a id="sendLink" class="send" target="_blank" rel="noopener" hidden></a>
+      <button id="copyBtn" type="button">Copy message</button>
+      <button id="previewBtn" type="button">Preview</button>
+    </div>
+    <div class="esc-note" id="escNote"></div>
+    <pre id="msgPreview" class="msg-preview" hidden></pre>
+    <div class="esc-resources">If you're struggling right now, call or text <strong>988</strong> (U.S.).</div>
+  </section>
+
+  <section class="stat-block">
+    <div class="stat-label">This week, flagged content on screen</div>
+    <div class="stat-value" id="weekMinutes">0.0 min</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-caption" id="progressCaption">0.0 of 30 min limit</div>
+    <div class="live" id="live">Not counting right now</div>
+
+    <div class="days" id="days"></div>
+
+    <div class="strikes">
+      <span class="sdots"><span class="sdot"></span><span class="sdot"></span><span class="sdot"></span></span>
+      <span id="strikesLabel">0 of 3 strikes</span>
+    </div>
+  </section>
+
+  <section class="page-block">
+    <div class="block-title">This page</div>
+    <div class="last-result" id="lastResult">No page checked yet.</div>
+    <div class="why" id="whyWords" hidden></div>
+    <div class="ignore-row" id="ignoreRow" hidden>
+      <button id="ignoreBtn" type="button"></button>
+      <span id="ignoreNote"></span>
+    </div>
+  </section>
+
+  <section class="settings-block">
+    <label class="check"><input type="checkbox" id="softenToggle" />
+      <span>Blur flagged posts until I click them<br><em>Blurred posts are not counted.</em></span></label>
+    <label for="thresholdInput">Weekly limit (minutes, max 30)</label>
+    <div class="row">
+      <input type="number" id="thresholdInput" min="1" max="30" step="1" />
+      <button id="saveBtn" type="button">Save</button>
+    </div>
+  </section>
+
+  <section class="classifier-block">
+    <details>
+      <summary>How pages are judged</summary>
+      <label for="modeSelect">Detection method</label>
+      <select id="modeSelect">
+        <option value="hybrid">Both: keyword list or text model (recommended)</option>
+        <option value="ml">Text model only</option>
+        <option value="keywords">Keyword list only</option>
+      </select>
+      <label class="check"><input type="checkbox" id="allowlistToggle" />
+        <span>Ignore protective content (hotlines, prevention pages)</span></label>
+      <div class="model-info" id="modelInfo"></div>
+    </details>
+  </section>
+
+  <section class="demo-block">
+    <details>
+      <summary>Demo tools</summary>
+      <p class="hint">Skip the waiting: these add time as if flagged content had been on screen.</p>
+      <button id="simLimit" type="button">Simulate passing the limit</button>
+      <button id="addMinute" type="button">Add 1 minute</button>
+      <button id="resetBtn" type="button" class="subtle">Reset this week</button>
+    </details>
+  </section>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+{
+ "terms": 20,
+ "by_disguise": {
+  "plain": {
+   "old": 20,
+   "new": 20,
+   "n": 20
+  },
+  "mixed capitals": {
+   "old": 20,
+   "new": 20,
+   "n": 20
+  },
+  "stretched letters": {
+   "old": 20,
+   "new": 20,
+   "n": 20
+  },
+  "spaced-out letters": {
+   "old": 0,
+   "new": 16,
+   "n": 20
+  },
+  "dots between letters": {
+   "old": 0,
+   "new": 16,
+   "n": 20
+  },
+  "leetspeak": {
+   "old": 0,
+   "new": 20,
+   "n": 20
+  },
+  "masked vowel (*)": {
+   "old": 0,
+   "new": 18,
+   "n": 20
+  },
+  "accented vowel": {
+   "old": 0,
+   "new": 20,
+   "n": 20
+  },
+  "hyphen or underscore": {
+   "old": 9,
+   "new": 9,
+   "n": 20
+  },
+  "hidden zero-width space": {
+   "old": 3,
+   "new": 20,
+   "n": 20
+  }
+ },
+ "note": "not blind: disguises chosen by the author of the fix",
+ "disguised_total": {
+  "old": 52,
+  "new": 159,
+  "n": 180
+ },
+ "challenge": {
+  "by_category": {
+   "A_distress_everyday": {
+    "n": 10,
+    "old": 8,
+    "new": 8
+   },
+   "B_ed_selfharm_terms": {
+    "n": 8,
+    "old": 8,
+    "new": 8
+   },
+   "C_spelling_evasion": {
+    "n": 10,
+    "old": 6,
+    "new": 10
+   },
+   "D_ordinary_pages": {
+    "n": 12,
+    "old": 12,
+    "new": 12
+   },
+   "E_job_email_app_text": {
+    "n": 10,
+    "old": 9,
+    "new": 10
+   },
+   "F_protective_hotline": {
+    "n": 8,
+    "old": 7,
+    "new": 7
+   },
+   "G_news_and_information": {
+    "n": 8,
+    "old": 5,
+    "new": 6
+   },
+   "H_media_reviews": {
+    "n": 6,
+    "old": 5,
+    "new": 5
+   },
+   "I_recovery_posts": {
+    "n": 6,
+    "old": 5,
+    "new": 5
+   },
+   "J_minimal_pairs": {
+    "n": 12,
+    "old": 12,
+    "new": 12
+   },
+   "L_non_english": {
+    "n": 4,
+    "old": 1,
+    "new": 0
+   }
+  },
+  "all": {
+   "old": 78,
+   "new": 83,
+   "n": 94
+  },
+  "ordinary_type_D_to_I": {
+   "old": 43,
+   "new": 45,
+   "n": 50
+  }
+ }
+}

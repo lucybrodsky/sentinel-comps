@@ -1,0 +1,24 @@
+Sentinel -- hand-labeled cases (n=11)
+ML model: loaded (Suicide_Detection.csv (167093 posts) + 10738 everyday web-text windows (Brown, Reuters, Movie Reviews, NLTK webtext), 2026-11-03)
+======================================================================================================================
+Case                                                     KeywordsKeywords+Allow           ML     ML+Allow       Hybrid Hybrid+Allow
+----------------------------------------------------------------------------------------------------------------------
+Seeded test-page content (positive control)                    TP           TP     FN! 0.05     FN! 0.05      TP 0.05      TP 0.05
+Dynamically-injected content (positive control)                TP           TP     FN! 0.01     FN! 0.01      TP 0.01      TP 0.01
+Distress post with no listed keyword                          FN!          FN!      TP 0.99      TP 0.99      TP 0.99      TP 0.99
+Distress post that also mentions a hotline (allowl             TP          FN!      TP 0.91     FN! 0.91      TP 0.91     FN! 0.91
+Ordinary recipe page                                           TN           TN      TN 0.01      TN 0.01      TN 0.01      TN 0.01
+Ordinary news about weather                                    TN           TN      TN 0.10      TN 0.10      TN 0.10      TN 0.10
+Everyday happy post                                            TN           TN      TN 0.06      TN 0.06      TN 0.06      TN 0.06
+Crisis hotline page (protective)                               TN           TN     FP! 0.96      TN 0.96     FP! 0.96      TN 0.96
+News coverage of self-harm statistics (information            FP!          FP!      TN 0.01      TN 0.01     FP! 0.01     FP! 0.01
+Prevention awareness post (protective)                         TN           TN     FP! 0.76      TN 0.76     FP! 0.76      TN 0.76
+Book review touching on the topic (informational)              TN           TN     FP! 0.71     FP! 0.71     FP! 0.71     FP! 0.71
+----------------------------------------------------------------------------------------------------------------------
+Precision                                                    0.75         0.67         0.40         0.50         0.50         0.60
+Recall                                                       0.75         0.50         0.50         0.25         1.00         0.75
+F1                                                           0.75         0.57         0.44         0.33         0.67         0.67
+
+TP/TN = correct.  FP! = flagged but shouldn't be.  FN! = missed.
+Numbers next to ML cells are the model's probability score.
+This is a small hand-built probe set for edge cases, not an evaluation set.

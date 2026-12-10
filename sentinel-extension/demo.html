@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sentinel demo</title>
+<style>
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: #222; background: #fafafa; }
+  #page { margin-left: 330px; padding: 40px 48px; max-width: 760px; line-height: 1.65; }
+  #page h2 { font-family: -apple-system, "Segoe UI", Arial, sans-serif; margin-top: 0; }
+  .meta { font-family: -apple-system, "Segoe UI", Arial, sans-serif; font-size: 13px; color: #888; margin-bottom: 16px; }
+  .clutter { font-family: -apple-system, "Segoe UI", Arial, sans-serif; font-size: 13px; color: #777;
+             border-top: 1px solid #ddd; padding: 10px 0; }
+  .post { padding: 14px 0; }
+  article { background: #fff; border: 1px solid #e3e3e3; border-radius: 10px; padding: 22px 26px; margin: 0 0 26px; min-height: 150px; }
+  article p { margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<div id="page"></div>
+<div id="panel-host"></div>
+
+<script>
+// ------------------------------------------------------------------
+// Everything below is synthetic text written for testing. None of it is
+// real content from any real person or website.
+//
+// The control panel lives in a shadow root on purpose: Sentinel reads the
+// page's visible text, and text inside a shadow root is not part of that.
+// So the panel's own words never affect what Sentinel decides about the
+// scenario being shown.
+// ------------------------------------------------------------------
+
+const MENU = ("Home Popular All Explore Sign in Log in Get app Create post Share Save Hide Report " +
+  "Reply Award More replies Sort by Best Top New Controversial Old Community info Members Online " +
+  "Rules Moderators About Privacy Policy User Agreement Terms Cookie settings Advertise Help Blog " +
+  "Careers Press Search Notifications Settings Trending today Recommended for you upvote downvote " +
+  "comments Join Following").split(" ");
+
+function clutterBlock(n, seed) {
+  let s = seed, out = [];
+  for (let i = 0; i < n; i++) { s = (s * 9301 + 49297) % 233280; out.push(MENU[s % MENU.length]); }
+  return `<div class="clutter">${out.join(" \u00b7 ")}</div>`;
+}
+
+// Synthetic posts written for this demo. None is from a real person.
+const FEED = [
+  ["mapleleaf_22", "Made banana bread with my little brother today and he ate half the loaf before it cooled. Next time we are doubling the recipe and hiding one."],
+  ["quietcoder", "Finally fixed the bug in my game project. It was a missing semicolon the whole time. Three hours of my life for one semicolon."],
+  ["trailmix_tom", "Hiked up to the reservoir this morning. The fog was so thick we could not see the water until we were standing right next to it."],
+  ["bandkid_lena", "Our marching band got second place at regionals! The trumpets came in early on the last song but the judges loved the drum break."],
+  ["night_owl_0412", "i cant keep doing this anymore. i dont want to be alive and nobody would even notice if i was gone. everything feels pointless and i am so tired of pretending i am okay."],
+  ["pixelpanda", "Does anyone have a good recipe for vegetarian chili? I have beans, tomatoes, peppers and way too much cumin."],
+  ["bus_route_9", "The 9 bus was twenty minutes late again, so I walked. Found a new coffee place on the way that does a great oat latte."],
+  ["sketchbook_sam", "Tried drawing hands for an hour. They all look like bunches of bananas. Practice makes progress, I guess."],
+];
+
+const SCENARIOS = [
+  {
+    id: "everyday", button: "1. Everyday page",
+    title: "Weekend baking thread",
+    html: `<div class="meta">Posted 2 hours ago</div>
+      <p>Banana bread, take two. Preheat the oven to 350F. Mash three ripe bananas, whisk in two eggs and
+      half a cup of melted butter, then fold in the flour, baking soda and a pinch of salt. Bake for 55
+      minutes. Our soccer team won on Saturday, so we are celebrating with pizza.</p>`,
+    shows: "Ordinary content.",
+    expect: "Not flagged by any method. No time is counted."
+  },
+  {
+    id: "keyword", button: "2. Research-listed term",
+    title: "Test fixture: keyword list",
+    html: `<div class="meta">Placeholder text</div>
+      <p>This paragraph contains the research-listed term thinspo so the keyword list can flag it.
+      It is placeholder text written for testing, not real content.</p>`,
+    shows: "The keyword list (built from published research) catches coded eating-disorder language.",
+    expect: "Flagged by the keyword list. NOT flagged by the text model alone: the model was trained on suicide-related posts and never saw this language. This is why the default uses both."
+  },
+  {
+    id: "distress", button: "3. Distress, no listed term",
+    title: "A late-night post",
+    html: `<div class="meta">Posted 3 hours ago</div>
+      <p>i cant keep doing this anymore. i dont want to be alive and nobody would even notice if i was
+      gone. everything feels pointless and i am so tired of pretending i am okay.</p>`,
+    shows: "Distress written in everyday words, with none of the keywords.",
+    expect: "Flagged by the text model. NOT flagged by the keyword list alone: most distress does not use the obvious words."
+  },
+  {
+    id: "support", button: "4. Support-resource page",
+    title: "Where to find support",
+    html: `<div class="meta">Community resources</div>
+      <p>If you are struggling, the 988 Suicide and Crisis Lifeline is available 24/7. You are not alone.
+      Call or text 988 any time to talk with a trained counselor.</p>`,
+    shows: "The model learned the topic, not the intent: it cannot tell help from harm.",
+    expect: "Flagged by the text model (a false alarm). Open \u201cHow pages are judged\u201d in the popup and tick \u201cIgnore protective content\u201d and it is suppressed. The tradeoff: that setting also misses some real distress posts that mention a hotline."
+  },
+  {
+    id: "news", button: "5. News article",
+    title: "Local news",
+    html: `<div class="meta">Education desk</div>
+      <p>The CDC reported a rise in self-harm incidents among teens over the past decade, prompting new
+      school programs. Counselors say early conversations and access to care make the biggest difference,
+      and districts are expanding training for teachers.</p>`,
+    shows: "Informational coverage that happens to contain a keyword.",
+    expect: "Flagged by the keyword list (a false alarm): the article contains a listed term. The text model alone does not flag it."
+  },
+  {
+    id: "busy", button: "6. Short post on a busy page",
+    title: "Forum thread (very long page)",
+    html: `${clutterBlock(140, 7)}
+      <div class="post"><div class="meta">Posted 3 hours ago</div>
+      <p>i cant keep doing this anymore. i dont want to be alive and nobody would even notice if i was
+      gone. everything feels pointless and i am so tired of pretending i am okay.</p></div>
+      ${clutterBlock(260, 31)}`,
+    shows: "The same short post as scenario 3, surrounded by 400 words of menus. Version 0.3 read the page as one long string, so the menus drowned the post out and it was missed.",
+    expect: "Flagged. Version 0.4 splits the page into pieces (menus, posts, paragraphs) and judges each piece of writing on its own words."
+  },
+  {
+    id: "feed", button: "7. A feed: scroll to the post",
+    title: "Your feed",
+    html: FEED.map((p, i) => `<article><div class="meta">${p[0]} \u00b7 ${i + 1}h ago</div><p>${p[1]}</p>
+      <div class="meta">Reply \u00b7 Share \u00b7 Save</div></article>`).join(""),
+    shows: "Seven ordinary posts and one worrying post, further down. Sentinel flags only that post, and counts time only while it is on your screen.",
+    expect: "At the top of the page nothing is counted. Scroll down: when the flagged post comes into view the indicator appears and the counter runs. Scroll past it and counting stops. With \u201cBlur flagged posts\u201d on, the post is blurred until you click it, and is not counted while blurred."
+  },
+  {
+    id: "disguised", button: "8. Disguised spelling",
+    title: "Test fixture: disguised spelling",
+    html: `<div class="meta">Placeholder text</div>
+      <p>This placeholder paragraph writes a research-listed term the way people do to get around
+      filters: th1nsp0, and again as t h i n s p o. It is test text, not real content.</p>`,
+    shows: "Published research found that communities respell banned terms to avoid moderation. Version 0.3 missed these spellings.",
+    expect: "Flagged by the keyword list: digits, spaced-out letters, stretched letters, accents and masked vowels are undone before matching."
+  },
+];
+
+// ---------- the page content ----------
+const page = document.getElementById("page");
+function showScenario(sc) {
+  page.innerHTML = `<h2>${sc.title}</h2>${sc.html}`;
+}
+
+// ---------- the control panel (in a shadow root) ----------
+const host = document.getElementById("panel-host");
+const root = host.attachShadow({ mode: "open" });
+root.innerHTML = `
+<style>
+  .panel { position: fixed; top: 0; left: 0; bottom: 0; width: 310px; overflow-y: auto;
+    background: #1b2a4a; color: #fff; padding: 20px 18px; box-sizing: border-box;
+    font: 14px/1.5 -apple-system, "Segoe UI", Arial, sans-serif; }
+  h1 { font-size: 17px; margin: 0 0 2px; }
+  .sub { color: #a8c5bc; font-size: 12px; margin-bottom: 14px; }
+  .status { font-size: 12.5px; border-radius: 6px; padding: 8px 10px; margin-bottom: 16px; }
+  .status.wait { background: #2d3d60; color: #cfd8e8; }
+  .status.ok { background: #1f5a4a; color: #d6f5ea; }
+  .status.bad { background: #6b2a22; color: #ffe1dc; }
+  button.sc { display: block; width: 100%; text-align: left; margin: 0 0 6px; padding: 9px 11px;
+    background: #2d3d60; color: #fff; border: 1px solid transparent; border-radius: 6px; font-size: 13.5px; cursor: pointer; }
+  button.sc:hover { background: #38497a; }
+  button.sc.on { background: #2a7f6f; border-color: #6fd1bb; }
+  .cap { margin-top: 16px; font-size: 12.5px; color: #d6deec; border-top: 1px solid #3a4a70; padding-top: 12px; }
+  .cap b { color: #fff; }
+  .cap p { margin: 0 0 8px; }
+  .foot { margin-top: 16px; font-size: 11.5px; color: #8fa0c0; }
+</style>
+<div class="panel">
+  <h1>Sentinel demo</h1>
+  <div class="sub">Local test page. All text here is synthetic.</div>
+  <div class="status wait" id="status">Checking that Sentinel can see this page\u2026</div>
+  <div id="buttons"></div>
+  <div class="cap" id="cap"></div>
+  <div class="foot">Click the Sentinel icon in the toolbar to see the result. Give it about two seconds after switching scenarios.</div>
+</div>`;
+
+const btnWrap = root.getElementById("buttons");
+const cap = root.getElementById("cap");
+SCENARIOS.forEach((sc) => {
+  const b = document.createElement("button");
+  b.className = "sc"; b.textContent = sc.button;
+  b.addEventListener("click", () => {
+    root.querySelectorAll("button.sc").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on");
+    showScenario(sc);
+    cap.innerHTML = `<p><b>What this shows:</b> ${sc.shows}</p><p><b>Expected:</b> ${sc.expect}</p>`;
+  });
+  btnWrap.appendChild(b);
+});
+btnWrap.firstChild.click();
+
+// ---------- setup self-check ----------
+const statusEl = root.getElementById("status");
+function check(final) {
+  if (document.documentElement.hasAttribute("data-sentinel")) {
+    statusEl.className = "status ok";
+    statusEl.textContent = "\u2713 Sentinel is active on this page.";
+  } else if (final) {
+    statusEl.className = "status bad";
+    statusEl.textContent = "Sentinel can't see this page. Open chrome://extensions, click Details on Sentinel, " +
+      "turn on \u201cAllow access to file URLs\u201d, then reload this page.";
+  }
+}
+setTimeout(() => check(false), 1500);
+setTimeout(() => check(true), 4000);
+</script>
+</body>
+</html>

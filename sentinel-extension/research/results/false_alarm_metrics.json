@@ -1,0 +1,203 @@
+{
+  "rows": [
+    {
+      "setup": "v1: Reddit-only model, old cutoff, original keywords",
+      "model": "A",
+      "cutoff": 0.24,
+      "rule": "max",
+      "reddit_precision": 0.8699,
+      "reddit_recall": 0.9785,
+      "reddit_f1": 0.921,
+      "reddit_normal_fpr": 0.14628576352981731,
+      "web_page_fpr": 0.4045584045584046,
+      "web_fpr_by_source": {
+        "brown": 0.9466666666666667,
+        "movie_reviews": 0.78,
+        "reuters": 0.12533333333333332,
+        "webtext": 0.4803921568627451
+      },
+      "real_flagged": 3,
+      "real_total": 3,
+      "stand_flagged": 1,
+      "stand_total": 4,
+      "clutter_recall": 0.887,
+      "clutter_fpr": 0.08066666666666666,
+      "real_scores": [
+        0.2731457625458616,
+        0.25995343422199446,
+        0.38577445449543085
+      ]
+    },
+    {
+      "setup": "Reddit-only model, cutoff from false-alarm budget",
+      "model": "A",
+      "cutoff": 0.81,
+      "rule": "max",
+      "reddit_precision": 0.9732,
+      "reddit_recall": 0.8299,
+      "reddit_f1": 0.8959,
+      "reddit_normal_fpr": 0.022880041365046535,
+      "web_page_fpr": 0.01566951566951567,
+      "web_fpr_by_source": {
+        "brown": 0.05333333333333334,
+        "movie_reviews": 0.04,
+        "reuters": 0.0,
+        "webtext": 0.00980392156862745
+      },
+      "real_flagged": 0,
+      "real_total": 3,
+      "stand_flagged": 0,
+      "stand_total": 4,
+      "clutter_recall": 0.698,
+      "clutter_fpr": 0.01633333333333333,
+      "real_scores": [
+        0.2731457625458616,
+        0.25995343422199446,
+        0.38577445449543085
+      ]
+    },
+    {
+      "setup": "v2: + everyday web text",
+      "model": "B",
+      "cutoff": 0.59,
+      "rule": "max",
+      "reddit_precision": 0.9525,
+      "reddit_recall": 0.9143,
+      "reddit_f1": 0.933,
+      "reddit_normal_fpr": 0.04563081695966908,
+      "web_page_fpr": 0.011396011396011397,
+      "web_fpr_by_source": {
+        "brown": 0.06666666666666667,
+        "movie_reviews": 0.013333333333333334,
+        "reuters": 0.0,
+        "webtext": 0.00980392156862745
+      },
+      "real_flagged": 0,
+      "real_total": 3,
+      "stand_flagged": 0,
+      "stand_total": 4,
+      "clutter_recall": 0.764,
+      "clutter_fpr": 0.028,
+      "real_scores": [
+        0.13366607597667995,
+        0.15505980173039727,
+        0.19839808317909668
+      ]
+    },
+    {
+      "setup": "v2 + two-window rule",
+      "model": "B",
+      "cutoff": 0.5,
+      "rule": "second",
+      "reddit_precision": 0.9463,
+      "reddit_recall": 0.9237,
+      "reddit_f1": 0.9349,
+      "reddit_normal_fpr": 0.05243881420199931,
+      "web_page_fpr": 0.004273504273504274,
+      "web_fpr_by_source": {
+        "brown": 0.02666666666666667,
+        "movie_reviews": 0.006666666666666667,
+        "reuters": 0.0,
+        "webtext": 0.0
+      },
+      "real_flagged": 0,
+      "real_total": 3,
+      "stand_flagged": 1,
+      "stand_total": 4,
+      "clutter_recall": 0.672,
+      "clutter_fpr": 0.019,
+      "real_scores": [
+        0.07995389857717021,
+        0.13237395144765207,
+        0.10495181472869078
+      ]
+    }
+  ],
+  "tradeoff": [
+    {
+      "budget": 0.005,
+      "cutoff": 0.55,
+      "web_fa": 0.004273504273504274,
+      "recall": 0.9071400870427027
+    },
+    {
+      "budget": 0.01,
+      "cutoff": 0.5,
+      "web_fa": 0.004273504273504274,
+      "recall": 0.9204981255655621
+    },
+    {
+      "budget": 0.02,
+      "cutoff": 0.37,
+      "web_fa": 0.022792022792022793,
+      "recall": 0.9493256345068298
+    },
+    {
+      "budget": 0.05,
+      "cutoff": 0.25,
+      "web_fa": 0.039886039886039885,
+      "recall": 0.9697935967595984
+    }
+  ],
+  "word_weights_before": {
+    "job": 5.0578908124245165,
+    "work": 2.6774162583766876,
+    "financial": 1.021359437800965,
+    "planning": 2.7990631320410544,
+    "decision": 1.7464017813217325,
+    "support": 2.2166686611026596,
+    "help": 3.4319796255272608,
+    "to": 4.342898616753811,
+    "money": 0.26494750294123937,
+    "school": -4.883343169072274,
+    "game": -2.0455432244369303,
+    "minecraft": -4.919080347068754
+  },
+  "word_weights_after": {
+    "job": 5.49982746233159,
+    "work": 3.184968639585398,
+    "financial": 0.8039820679829777,
+    "planning": 2.8595431409835177,
+    "decision": 1.5407052155946441,
+    "support": 2.3826026760354377,
+    "help": 3.6869384271026227,
+    "to": 3.3605362282146896,
+    "money": 0.4216821387431732,
+    "school": -4.2311929900159315,
+    "game": -1.957302593309378,
+    "minecraft": -4.49552422942493
+  },
+  "shipped": {
+    "cutoff": 0.5,
+    "rule": "second",
+    "ship_idx": 3
+  },
+  "parity": 2.2582358111256084e-07,
+  "keywords_kept": [
+    "thinspo",
+    "thinspiration",
+    "proana",
+    "pro ana",
+    "proanorexia",
+    "thighgap",
+    "thigh gap",
+    "promia",
+    "bonespo",
+    "meanspo",
+    "selfharm",
+    "self harm",
+    "selfinjury",
+    "self injury",
+    "secretsociety",
+    "ehtilb",
+    "want to die",
+    "kill myself",
+    "cut myself",
+    "cutting myself"
+  ],
+  "keywords_dropped": [
+    "suicide",
+    "suicidal",
+    "kms"
+  ]
+}
